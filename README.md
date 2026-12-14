@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant onze exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant douze exercices.
 
 ## Exercices
 
@@ -86,6 +86,17 @@ Deux exercices, au choix :
 - Options : armures jusqu'à 2, 4 ou 7 altérations ; sens de la question (majeure → mineure, mineure → majeure, les deux) ; clé pour les mélodies.
 - L'aide-mémoire donne les deux tonalités de chaque armure. Séries de 10 questions.
 
+### Tonalités voisines
+
+Les cinq tonalités voisines d'une tonalité : la relative, les tonalités de la dominante et de la sous-dominante (un ♯ ou un ♭ de plus ou de moins), et leurs relatives. Trois exercices :
+
+- **Trouver les voisines** : parmi dix tonalités proposées (armures proches et homonyme, piège classique), cliquer les cinq voisines. Chaque erreur dit combien d'altérations séparent les deux armures.
+- **Quelle relation ?** : deux tonalités et leurs armures ; nommer la relation (relative, dominante, sous-dominante, relative de la dominante ou de la sous-dominante) ou répondre « Pas voisine ».
+- **Vers quelle voisine module la mélodie ?** : une mélodie de 3 mesures commence dans une tonalité puis module ; elle est écrite avec l'armure de départ, donc les notes qui changent portent un signe. Il faut reconnaître la tonalité d'arrivée.
+- Options : majeures seules ou majeures et mineures ; armures jusqu'à 2 ou 4 ♯ ou ♭ ; clé de sol ou de fa pour les mélodies.
+- La partie qui module contient toujours les notes qui changent d'une gamme à l'autre et finit sur la nouvelle tonique. En mineur, la sensible est haussée.
+- L'explication montre la carte des six tonalités (départ et voisines, rangées par armure et par mode). Pour une modulation, elle nomme les notes qui changent, montre les signes en orange et la tonique finale en vert. Séries de 10 questions.
+
 ### Cadences
 
 Une phrase de quatre accords (I, un accord d'approche, puis la cadence) en accords serrés de trois sons, sur deux mesures. Il faut reconnaître la cadence formée par les deux derniers accords : parfaite (V – I à l'état fondamental), imparfaite (V⁶ – I ou V – I⁶), demi-cadence (… – V), plagale (IV – I) ou rompue (V – VI).
@@ -135,7 +146,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`, les cadences sur `/cadences.html`, les modes sur `/modes.html`, les transpositions sur `/transpositions.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`, les tonalités voisines sur `/voisines.html`, les cadences sur `/cadences.html`, les modes sur `/modes.html`, les transpositions sur `/transpositions.html`.
 
 Autres commandes :
 
@@ -159,6 +170,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `rythmes.html`, `src/rythmes.ts` | Page des rythmes |
 | `dictee.html`, `src/dictee.ts` | Page de la dictée musicale |
 | `relatives.html`, `src/relatives.ts` | Page des tonalités relatives |
+| `voisines.html`, `src/voisines.ts` | Page des tonalités voisines |
 | `cadences.html`, `src/cadences.ts` | Page des cadences |
 | `modes.html`, `src/modes.ts` | Page des modes |
 | `transpositions.html`, `src/transpositions.ts` | Page des transpositions |
@@ -170,6 +182,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `src/rhythms.ts` | Rythmes : figures, génération des mesures, comptage, évaluation des frappes |
 | `src/melody.ts` | Dictée : génération des mélodies tonales |
 | `src/relativekeys.ts` | Tonalités relatives : noms, chemin entre les toniques, questions |
+| `src/neighbors.ts` | Tonalités voisines : relations, propositions, paires, mélodies qui modulent |
 | `src/progressions.ts` | Cadences : phrases de quatre accords, renversements, enchaînement |
 | `src/modal.ts` | Modes : construction, gamme mère, note caractéristique, questions |
 | `src/transpose.ts` | Transpositions : transposer une note ou une tonalité, réécrire dans la nouvelle armure, questions |
@@ -179,7 +192,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`, `progressions.ts`, `modal.ts`, `transpose.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`, `neighbors.ts`, `progressions.ts`, `modal.ts`, `transpose.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 

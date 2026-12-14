@@ -317,3 +317,19 @@ body[data-mode='ear'] .staff-only { display: none !important; }
 
 /* ——— Transpositions ——— */
 .staff-title { margin: 10px 0 0; font-weight: 600; color: var(--muted); font-size: 0.95rem; }
+
+/* ——— Tonalités voisines ——— */
+.key-staves { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.key-staves figure { margin: 0; flex: 0 1 260px; text-align: center; }
+.key-staves .key-staff { max-width: 260px; }
+.key-staves figcaption { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.tonality-buttons .letter { min-width: 8.5em; }
+.neighbor-map { border-collapse: separate; border-spacing: 6px; margin: 8px auto; }
+.neighbor-map td { padding: 6px 10px; border-radius: 8px; background: #f1f5f9; text-align: center; vertical-align: top; min-width: 9em; }
+.neighbor-map td:empty { background: none; }
+.neighbor-map td strong { display: block; }
+.neighbor-map td span { display: block; font-size: 0.8rem; color: var(--muted); }
+.neighbor-map td.base { background: #dbeafe; }
+.neighbor-map td.target { background: #dcfce7; }
+body[data-mode='modulation'] .keys-only, body:not([data-mode='modulation']) .modulation-only { display: none !important; }
+body:not([data-mode='relation']) .relation-only { display: none !important; }

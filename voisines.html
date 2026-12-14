@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Tonalités voisines</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html">Dictée</a>
+          <a href="/relatives.html">Relatives</a>
+          <a href="/voisines.html" aria-current="page">Voisines</a>
+          <a href="/cadences.html">Cadences</a>
+          <a href="/modes.html">Modes</a>
+          <a href="/transpositions.html">Transpositions</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Tonalités voisines : les cinq tonalités dont l'armure diffère d'au plus une altération.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Exercice
+          <select id="mode">
+            <option value="find">Trouver les voisines</option>
+            <option value="relation">Quelle relation ?</option>
+            <option value="modulation">Vers quelle voisine module la mélodie ?</option>
+          </select>
+        </label>
+        <label>
+          Tonalités
+          <select id="modes">
+            <option value="major">Majeures</option>
+            <option value="both" selected>Majeures et mineures</option>
+          </select>
+        </label>
+        <label>
+          Armures
+          <select id="max-key">
+            <option value="2">Jusqu'à 2 ♯ ou ♭</option>
+            <option value="4" selected>Jusqu'à 4 ♯ ou ♭</option>
+          </select>
+        </label>
+        <label class="modulation-only">
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="question" class="question"></p>
+        <div class="key-staves keys-only">
+          <figure>
+            <div id="key-staff-a" class="key-staff"></div>
+            <figcaption id="caption-a"></figcaption>
+          </figure>
+          <figure class="relation-only">
+            <div id="key-staff-b" class="key-staff"></div>
+            <figcaption id="caption-b"></figcaption>
+          </figure>
+        </div>
+        <div id="melody-staff" class="staff modulation-only" aria-label="Portée avec la mélodie"></div>
+        <div class="listen modulation-only">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <div id="answers" class="letters tonality-buttons" aria-label="Réponses"></div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Question suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p>Une tonalité a <strong>cinq tonalités voisines</strong> : celles dont l'armure a la même altération, une de plus ou une de moins. Ce sont les tonalités vers lesquelles on module le plus naturellement.</p>
+          <ul>
+            <li><strong>La relative</strong> : même armure, autre mode (Do majeur ↔ La mineur).</li>
+            <li><strong>La tonalité de la dominante</strong> : un ♯ de plus ou un ♭ de moins, même mode (Do majeur → Sol majeur).</li>
+            <li><strong>La tonalité de la sous-dominante</strong> : un ♭ de plus ou un ♯ de moins, même mode (Do majeur → Fa majeur).</li>
+            <li><strong>Les relatives de la dominante et de la sous-dominante</strong> (Mi mineur et Ré mineur pour Do majeur).</li>
+          </ul>
+          <p>Piège : l'<strong>homonyme</strong> (même tonique, autre mode, comme Do majeur et Do mineur) n'est pas voisine : trois altérations d'écart.</p>
+          <p><strong>Reconnaître une modulation :</strong> repère les altérations qui ne sont pas dans l'armure (un ♯ de plus → vers la dominante ; un ♭ de plus ou un bécarre sur un ♯ → vers la sous-dominante ; la sensible haussée → une tonalité mineure), puis regarde sur quelle note la mélodie finit.</p>
+          <div id="memo-map"></div>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/voisines.ts"></script>
+  </body>
+</html>

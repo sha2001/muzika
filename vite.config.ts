@@ -14,6 +14,7 @@ export default defineConfig({
         rythmes: resolve(import.meta.dirname, 'rythmes.html'),
         dictee: resolve(import.meta.dirname, 'dictee.html'),
         relatives: resolve(import.meta.dirname, 'relatives.html'),
+        voisines: resolve(import.meta.dirname, 'voisines.html'),
         cadences: resolve(import.meta.dirname, 'cadences.html'),
         modes: resolve(import.meta.dirname, 'modes.html'),
         transpositions: resolve(import.meta.dirname, 'transpositions.html'),
