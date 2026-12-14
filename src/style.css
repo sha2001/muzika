@@ -263,3 +263,6 @@ header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 .ladder .degree.current { border-color: var(--accent); background: #eef3ff; color: var(--accent); }
 .ladder .gap.wide { color: #7c3aed; font-weight: 700; }
 #listen { margin-top: 12px; }
+
+/* Page Accords */
+.step-title { margin: 14px 0 6px; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }

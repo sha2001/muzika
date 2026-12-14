@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Accords</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html" aria-current="page">Accords</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Accords : trouve la fondamentale, le type et la position de l'accord.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Accords
+          <select id="family">
+            <option value="major-minor">Majeurs et mineurs</option>
+            <option value="triads">Trois sons (avec diminués et augmentés)</option>
+            <option value="sevenths">Septièmes</option>
+            <option value="all">Tous</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="inversions" /> Renversements</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <div id="chord-staff" class="interval-staff" aria-label="Portée avec l'accord"></div>
+        <div class="listen">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <p id="step-roots" class="step-title">Fondamentale</p>
+        <div id="roots" class="letters" aria-label="Fondamentale"></div>
+        <p id="step-types" class="step-title">Type</p>
+        <div id="types" class="letters" aria-label="Type d'accord"></div>
+        <p id="step-inversions" class="step-title">Position</p>
+        <div id="inversion-buttons" class="letters" aria-label="Position de l'accord"></div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Accord suivant</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Trouver la fondamentale :</strong> range les notes en tierces superposées (une ligne ou un interligne sur deux). La plus grave de cet empilement est la fondamentale ; la suivante est la tierce, puis la quinte, puis la septième.</p>
+          <table class="memo-table">
+            <thead><tr><th>Accord</th><th>Composition</th></tr></thead>
+            <tbody>
+              <tr><td>Majeur</td><td>tierce majeure + tierce mineure (quinte juste)</td></tr>
+              <tr><td>Mineur</td><td>tierce mineure + tierce majeure (quinte juste)</td></tr>
+              <tr><td>Diminué</td><td>deux tierces mineures (quinte diminuée)</td></tr>
+              <tr><td>Augmenté</td><td>deux tierces majeures (quinte augmentée)</td></tr>
+              <tr><td>7e de dominante</td><td>accord majeur + septième mineure</td></tr>
+              <tr><td>7e majeure</td><td>accord majeur + septième majeure</td></tr>
+              <tr><td>7e mineure</td><td>accord mineur + septième mineure</td></tr>
+              <tr><td>Demi-diminué</td><td>accord diminué + septième mineure</td></tr>
+              <tr><td>7e diminuée</td><td>accord diminué + septième diminuée (trois tierces mineures)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Position :</strong> on regarde la note à la basse (la plus grave). Fondamentale à la basse : état fondamental (chiffrage 5 ou 7). Tierce : 1er renversement (6 ou 6/5). Quinte : 2e renversement (6/4 ou 4/3). Septième : 3e renversement (2).</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/accords.ts"></script>
+  </body>
+</html>

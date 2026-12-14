@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant quatre exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant cinq exercices.
 
 ## Exercices
 
@@ -47,6 +47,17 @@ La portée montre une gamme de la tonique à l'octave ; chaque note porte déjà
 - À la fin, un bilan relie la gamme à son armure et explique les degrés haussés des mineures harmonique et mélodique. La gamme peut être écoutée.
 - Séries de 5 gammes.
 
+### Accords
+
+Un accord s'affiche, notes superposées ; il faut trouver sa fondamentale, son type, puis, en option, sa position.
+
+- Familles : majeurs et mineurs ; accords de trois sons (avec diminués et augmentés) ; accords de septième (7e de dominante, 7e majeure, 7e mineure, demi-diminué, 7e diminuée) ; ou tous.
+- Option « Renversements » : état fondamental, 1er, 2e et 3e renversements.
+- Les accords qui demanderaient une double altération, ou Mi♯, Si♯, Do♭, Fa♭, sont écartés.
+- Le bouton « Écouter » joue l'accord en arpège puis plaqué.
+- Une fois l'accord trouvé, une explication montre l'empilement en tierces, la qualité de chaque tierce, la quinte et la septième, la note à la basse avec le chiffrage, et comment construire l'accord.
+- Séries de 10 accords.
+
 ## Règles de solfège appliquées
 
 - L'armure altère toutes les notes de ce nom, à toutes les octaves.
@@ -63,7 +74,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`.
 
 Autres commandes :
 
@@ -83,17 +94,19 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `armures.html`, `src/armures.ts` | Page des armures |
 | `intervalles.html`, `src/intervalles.ts` | Page des intervalles |
 | `gammes.html`, `src/gammes.ts` | Page des gammes |
+| `accords.html`, `src/accords.ts` | Page des accords |
 | `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
 | `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
 | `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
 | `src/scales.ts` | Gammes : construction, toniques par armure, génération des exercices |
+| `src/chords.ts` | Accords : construction, renversements, noms et chiffrages |
 | `src/staff.ts` | Dessin des portées avec VexFlow |
 | `src/keyboard.ts` | Clavier de piano d'une octave |
 | `src/audio.ts` | Son de piano synthétisé (Web Audio API) |
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 

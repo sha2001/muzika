@@ -10,6 +10,7 @@ export default defineConfig({
         armures: resolve(import.meta.dirname, 'armures.html'),
         intervalles: resolve(import.meta.dirname, 'intervalles.html'),
         gammes: resolve(import.meta.dirname, 'gammes.html'),
+        accords: resolve(import.meta.dirname, 'accords.html'),
       },
     },
   },

@@ -175,13 +175,13 @@ const INTERVAL_STAFF_WIDTH = 260;
 const INTERVAL_STAFF_HEIGHT = 150;
 
 /**
- * Portée de l'exercice sur les intervalles : deux rondes l'une après l'autre (mélodique)
- * ou superposées (harmonique), sans armure.
+ * Portée sans armure pour les intervalles et les accords : des rondes l'une après l'autre (mélodique)
+ * ou superposées en un accord (harmonique).
  */
 export function renderIntervalStaff(
   container: HTMLElement,
   clef: Clef,
-  notes: [ResolvedNote, ResolvedNote],
+  notes: ResolvedNote[],
   harmonic: boolean,
   state: NoteState,
 ): void {
@@ -216,7 +216,7 @@ export function renderIntervalStaff(
 
   let staveNotes: StaveNote[];
   if (harmonic) {
-    // Les deux notes forment un accord ; VexFlow décale lui-même les têtes d'une seconde.
+    // Les notes forment un accord ; VexFlow décale lui-même les têtes d'une seconde.
     const sorted = [...notes].sort((a, b) => staffIndex(a.letter, a.octave) - staffIndex(b.letter, b.octave));
     const chord = new StaveNote({ keys: sorted.map(key), duration: 'w', clef });
     sorted.forEach((note, i) => {
@@ -294,4 +294,9 @@ export function renderScaleStaff(container: HTMLElement, clef: Clef, notes: Scal
   new Formatter().joinVoices([voice]).formatToStave([voice], stave);
   voice.draw(ctx, stave);
   if (highlight) drawHighlight(svg, highlight);
+}
+
+/** Portée de l'exercice sur les accords : toutes les notes superposées. */
+export function renderChordStaff(container: HTMLElement, clef: Clef, notes: ResolvedNote[], state: NoteState): void {
+  renderIntervalStaff(container, clef, notes, true, state);
 }
