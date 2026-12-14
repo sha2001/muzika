@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Armures</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html" aria-current="page">Armures</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Armures : trouve les notes que l'armure altère.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Armures
+          <select id="family">
+            <option value="both">Dièses et bémols</option>
+            <option value="sharps">Dièses seulement</option>
+            <option value="flats">Bémols seulement</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="in-order" /> Dans l'ordre de l'armure</label>
+        <button type="button" id="new-key" class="primary">Nouvelle armure</button>
+      </section>
+
+      <section class="card">
+        <div id="key-staff" class="key-staff" aria-label="Portée avec l'armure"></div>
+        <div id="slots" class="slots" aria-label="Notes trouvées"></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+        <div id="letters" class="letters" aria-label="Notes"></div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Ordre des dièses :</strong> Fa Do Sol Ré La Mi Si</p>
+          <p><strong>Ordre des bémols :</strong> Si Mi La Ré Sol Do Fa (l'ordre des dièses à l'envers)</p>
+          <p>Chaque armure reprend celle d'avant et ajoute une altération : il suffit de compter les signes puis de suivre l'ordre.</p>
+          <p>Avec des dièses, la tonalité majeure est un demi-ton au-dessus du dernier dièse (Fa♯ → Sol majeur). Avec des bémols, c'est l'avant-dernier bémol (Si♭ Mi♭ → Si♭ majeur) ; un seul bémol donne Fa majeur.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/armures.ts"></script>
+  </body>
+</html>

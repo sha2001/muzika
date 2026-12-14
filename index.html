@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Lecture de notes</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/" aria-current="page">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Lecture de notes : identifie chaque note en jouant la bonne touche.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Armure
+          <select id="key-signature"></select>
+        </label>
+        <label>
+          Mesures
+          <select id="measures">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="accidentals" checked /> Altérations accidentelles</label>
+        <label><input type="checkbox" id="labels" checked /> Noms sur le clavier</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="key-info" class="key-info"></p>
+        <div id="staff" class="staff" aria-label="Portée"></div>
+        <div id="answer-zone" class="answer-zone">
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+          <p id="progress" class="progress"></p>
+          <div id="keyboard" class="show-labels" aria-label="Clavier de piano"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

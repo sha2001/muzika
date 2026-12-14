@@ -1,0 +1,14 @@
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+
+// Application multi-pages : une page HTML par exercice.
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      input: {
+        lecture: resolve(import.meta.dirname, 'index.html'),
+        armures: resolve(import.meta.dirname, 'armures.html'),
+      },
+    },
+  },
+});
