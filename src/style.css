@@ -209,7 +209,7 @@ header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 .interval-staff svg { display: block; width: 100%; height: auto; }
 .listen, .next { display: flex; justify-content: center; }
 .next { margin-top: 16px; }
-.next .primary { margin-left: 0; }
+.next .primary, .tap-controls .primary { margin-left: 0; }
 .qualities { margin-top: 12px; }
 
 .secondary {
@@ -266,3 +266,28 @@ header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 
 /* Page Accords */
 .step-title { margin: 14px 0 6px; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Page Rythmes */
+body[data-mode='complete'] .tap-only, body[data-mode='tap'] .complete-only { display: none !important; }
+.rhythm-staff { max-width: 720px; margin: 0 auto; }
+.rhythm-staff svg { display: block; width: 100%; height: auto; }
+.missing-figure rect { fill: rgb(37 99 235 / 0.1); stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.missing-figure text { fill: #2563eb; font: 700 22px system-ui, sans-serif; }
+.letter.figure { display: inline-flex; align-items: center; gap: 8px; }
+.letter.figure .glyph { font-family: Bravura; font-size: 26px; line-height: 1; height: 1.4em; display: inline-flex; align-items: center; }
+.tap-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 10px 0; }
+.tap-pad {
+  display: block; width: 100%; max-width: 420px; margin: 8px auto; padding: 28px 12px;
+  border: 2px dashed #94a3b8; border-radius: 14px; background: #f8fafc; color: #475569;
+  font-size: 1rem; cursor: pointer; touch-action: manipulation; user-select: none;
+}
+.tap-pad:not(:disabled) { border-color: #2563eb; color: #1e40af; background: #eff6ff; }
+.tap-pad:disabled { opacity: 0.6; cursor: default; }
+.tap-pad.hit { animation: tap-hit 0.15s ease-out; }
+@keyframes tap-hit { from { background: #bfdbfe; transform: scale(0.98); } }
+.beat-groups { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
+.beat-groups li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.beat-groups .beat { min-width: 92px; font-weight: 600; color: var(--muted); }
+.beat-groups .plus { color: var(--muted); }
+.figure-chip { padding: 2px 8px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+.figure-chip.answer { border-color: #16a34a; color: #15803d; font-weight: 700; }

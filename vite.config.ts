@@ -11,6 +11,7 @@ export default defineConfig({
         intervalles: resolve(import.meta.dirname, 'intervalles.html'),
         gammes: resolve(import.meta.dirname, 'gammes.html'),
         accords: resolve(import.meta.dirname, 'accords.html'),
+        rythmes: resolve(import.meta.dirname, 'rythmes.html'),
       },
     },
   },

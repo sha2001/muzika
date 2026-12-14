@@ -1,16 +1,17 @@
 // Rendu de la portée avec VexFlow (police Bravura embarquée, aucun accès réseau).
 import {
-  Accidental, Annotation, AnnotationVerticalJustify, Barline, Formatter, Renderer, Stave, StaveNote, Voice,
+  Accidental, Annotation, AnnotationVerticalJustify, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, Voice,
 } from 'vexflow/bravura';
 import { keySignatureNotes, noteName, staffIndex, type Clef, type KeySignature, type Letter, type ResolvedNote } from './music';
 
-export type NoteState = 'pending' | 'current' | 'correct' | 'corrected';
+export type NoteState = 'pending' | 'current' | 'correct' | 'corrected' | 'wrong';
 
 const COLORS: Record<NoteState, string> = {
   pending: '#1f2937',
   current: '#2563eb',
   correct: '#16a34a',
   corrected: '#ea580c',
+  wrong: '#dc2626',
 };
 
 const ACCIDENTAL_CODE = { sharp: '#', flat: 'b', natural: 'n' } as const;
@@ -299,4 +300,100 @@ export function renderScaleStaff(container: HTMLElement, clef: Clef, notes: Scal
 /** Portée de l'exercice sur les accords : toutes les notes superposées. */
 export function renderChordStaff(container: HTMLElement, clef: Clef, notes: ResolvedNote[], state: NoteState): void {
   renderIntervalStaff(container, clef, notes, true, state);
+}
+
+/** Une figure de rythme à dessiner. */
+export interface RhythmStaffEvent {
+  units: number; // en doubles croches
+  rest: boolean;
+  state: NoteState;
+  hidden?: boolean; // figure à trouver : remplacée par un « ? »
+  label?: string; // comptage ou nom, écrit sous la figure
+}
+
+const RHYTHM_DURATIONS: Record<number, { duration: string; dots: number }> = {
+  16: { duration: 'w', dots: 0 }, 12: { duration: 'h', dots: 1 }, 8: { duration: 'h', dots: 0 },
+  6: { duration: 'q', dots: 1 }, 4: { duration: 'q', dots: 0 }, 3: { duration: '8', dots: 1 },
+  2: { duration: '8', dots: 0 }, 1: { duration: '16', dots: 0 },
+};
+
+const RHYTHM_HEIGHT = 130;
+
+/**
+ * Portée de rythme : une seule ligne, notes et silences sur la ligne, croches liées par temps.
+ * Une figure cachée est dessinée invisible, avec un « ? » à sa place.
+ */
+export function renderRhythmStaff(container: HTMLElement, timeSignature: string, measures: RhythmStaffEvent[][]): void {
+  container.innerHTML = '';
+  const width = measures.length > 1 ? 720 : 420;
+  const renderer = new Renderer(container as HTMLDivElement, Renderer.Backends.SVG);
+  renderer.resize(width, RHYTHM_HEIGHT);
+  const ctx = renderer.getContext();
+
+  const svg = container.querySelector('svg')!;
+  svg.setAttribute('viewBox', `0 0 ${width} ${RHYTHM_HEIGHT}`);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
+  svg.removeAttribute('style');
+  container.style.removeProperty('width');
+  container.style.removeProperty('height');
+
+  const singleLine = [false, false, true, false, false].map((visible) => ({ visible }));
+  const first = new Stave(MARGIN, 10, width).addTimeSignature(timeSignature);
+  const header = first.getNoteStartX() - MARGIN;
+  const noteArea = (width - 2 * MARGIN - header) / measures.length;
+
+  let x = MARGIN;
+  const marks: { note: StaveNote; stave: Stave }[] = [];
+  measures.forEach((measure, m) => {
+    const stave = m === 0 ? first.setWidth(header + noteArea) : new Stave(x, 10, noteArea);
+    stave.setConfigForLines(singleLine);
+    if (m === measures.length - 1) stave.setEndBarType(Barline.type.END);
+    stave.setContext(ctx).draw();
+    x += stave.getWidth();
+
+    const notes = measure.map((event) => {
+      const { duration, dots } = RHYTHM_DURATIONS[event.units];
+      const color = COLORS[event.state];
+      const note = new StaveNote({
+        keys: ['b/4'],
+        duration: duration + (event.rest || event.hidden ? 'r' : ''),
+        dots,
+        stemDirection: 1,
+        clef: 'treble',
+      });
+      if (dots) Dot.buildAndAttach([note], { all: true });
+      if (event.hidden) {
+        note.setStyle({ fillStyle: 'transparent', strokeStyle: 'transparent' });
+        marks.push({ note, stave });
+      } else {
+        note.setStyle({ fillStyle: color, strokeStyle: color });
+      }
+      if (event.label) {
+        const label = new Annotation(event.label)
+          .setVerticalJustification(AnnotationVerticalJustify.BOTTOM)
+          .setFont('Academico', 13, 'bold');
+        label.setStyle({ fillStyle: event.hidden ? 'transparent' : color });
+        note.addModifier(label, 0);
+      }
+      return note;
+    });
+
+    const voice = new Voice({ numBeats: Number(timeSignature[0]), beatValue: 4 }).addTickables(notes);
+    const beams = Beam.generateBeams(notes, { stemDirection: 1 });
+    new Formatter().joinVoices([voice]).formatToStave([voice], stave);
+    voice.draw(ctx, stave);
+    beams.forEach((beam) => beam.setContext(ctx).draw());
+  });
+
+  // Le « ? » de la figure à trouver.
+  for (const { note, stave } of marks) {
+    const box = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    box.setAttribute('class', 'missing-figure');
+    const cx = note.getAbsoluteX() + 6;
+    const cy = stave.getYForLine(2);
+    box.innerHTML = `<rect x="${cx - 14}" y="${cy - 22}" width="28" height="36" rx="6"></rect>`
+      + `<text x="${cx}" y="${cy + 6}" text-anchor="middle">?</text>`;
+    svg.append(box);
+  }
 }

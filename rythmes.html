@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Rythmes</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html" aria-current="page">Rythmes</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Rythmes : complète les mesures, puis tape les rythmes en mesure.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Exercice
+          <select id="mode">
+            <option value="complete">Compléter la mesure</option>
+            <option value="tap">Taper le rythme</option>
+          </select>
+        </label>
+        <label>
+          Mesure
+          <select id="time-signature">
+            <option value="2/4">2/4</option>
+            <option value="3/4">3/4</option>
+            <option value="4/4" selected>4/4</option>
+            <option value="mixed">Mélange</option>
+          </select>
+        </label>
+        <label>
+          Niveau
+          <select id="level">
+            <option value="1">Rondes, blanches, noires</option>
+            <option value="2">+ croches, blanches pointées</option>
+            <option value="3">+ doubles croches, noires pointées</option>
+          </select>
+        </label>
+        <label class="tap-only">
+          Tempo
+          <select id="tempo">
+            <option value="60">60</option>
+            <option value="80" selected>80</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <label class="tap-only"><input type="checkbox" id="counting" checked /> Afficher le comptage</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <div id="rhythm-staff" class="rhythm-staff" aria-label="Portée rythmique"></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <!-- Compléter la mesure -->
+        <div id="figures" class="letters complete-only" aria-label="Figures"></div>
+
+        <!-- Taper le rythme -->
+        <div class="tap-only tap-controls">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+          <button type="button" id="start" class="primary">Démarrer</button>
+        </div>
+        <button type="button" id="tap-pad" class="tap-pad tap-only" disabled>Tape ici ou appuie sur Espace</button>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Suivant</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <table class="memo-table">
+            <thead><tr><th>Durée</th><th>Note</th><th>Silence</th></tr></thead>
+            <tbody>
+              <tr><td>4 temps</td><td>ronde</td><td>pause</td></tr>
+              <tr><td>3 temps</td><td>blanche pointée</td><td>—</td></tr>
+              <tr><td>2 temps</td><td>blanche</td><td>demi-pause</td></tr>
+              <tr><td>1 temps ½</td><td>noire pointée</td><td>—</td></tr>
+              <tr><td>1 temps</td><td>noire</td><td>soupir</td></tr>
+              <tr><td>¾ de temps</td><td>croche pointée</td><td>—</td></tr>
+              <tr><td>½ temps</td><td>croche</td><td>demi-soupir</td></tr>
+              <tr><td>¼ de temps</td><td>double croche</td><td>quart de soupir</td></tr>
+            </tbody>
+          </table>
+          <p>Le chiffre du haut de la mesure donne le nombre de temps (ici, un temps = une noire). Le point ajoute la moitié de la durée : une noire pointée vaut 1 temps + ½ temps.</p>
+          <p>Pour taper un rythme, compte les temps à voix haute (« 1, 2, 3, 4 ») et dis « et » au milieu du temps pour les croches.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/rythmes.ts"></script>
+  </body>
+</html>

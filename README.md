@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant cinq exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant six exercices.
 
 ## Exercices
 
@@ -58,6 +58,15 @@ Un accord s'affiche, notes superposées ; il faut trouver sa fondamentale, son t
 - Une fois l'accord trouvé, une explication montre l'empilement en tierces, la qualité de chaque tierce, la quinte et la septième, la note à la basse avec le chiffrage, et comment construire l'accord.
 - Séries de 10 accords.
 
+### Rythmes
+
+Deux exercices, au choix :
+
+- **Compléter la mesure** : une figure de la mesure est remplacée par un « ? » ; il faut choisir la note ou le silence qui manque. L'explication additionne les durées et le comptage s'affiche sous les figures.
+- **Taper le rythme** : deux mesures s'affichent. Après une mesure de décompte au métronome, on tape chaque note (clic, toucher ou barre d'espace). Chaque note passe en vert si elle est à temps, en orange si elle est un peu trop tôt ou trop tard, en rouge si elle est manquée ; les frappes en trop sont comptées. « Écouter » joue le rythme avant d'essayer.
+- Mesures à 2/4, 3/4, 4/4 ou mélangées ; trois niveaux (rondes, blanches et noires ; puis croches et blanches pointées ; puis doubles croches, noires et croches pointées) ; tempo 60, 80 ou 100 ; comptage affiché ou non.
+- Les figures longues commencent sur un temps (une blanche sur le 1er ou le 3e temps en 4/4) et il n'y a pas de silence pointé.
+
 ## Règles de solfège appliquées
 
 - L'armure altère toutes les notes de ce nom, à toutes les octaves.
@@ -74,7 +83,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`.
 
 Autres commandes :
 
@@ -95,18 +104,20 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `intervalles.html`, `src/intervalles.ts` | Page des intervalles |
 | `gammes.html`, `src/gammes.ts` | Page des gammes |
 | `accords.html`, `src/accords.ts` | Page des accords |
+| `rythmes.html`, `src/rythmes.ts` | Page des rythmes |
 | `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
 | `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
 | `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
 | `src/scales.ts` | Gammes : construction, toniques par armure, génération des exercices |
 | `src/chords.ts` | Accords : construction, renversements, noms et chiffrages |
+| `src/rhythms.ts` | Rythmes : figures, génération des mesures, comptage, évaluation des frappes |
 | `src/staff.ts` | Dessin des portées avec VexFlow |
 | `src/keyboard.ts` | Clavier de piano d'une octave |
-| `src/audio.ts` | Son de piano synthétisé (Web Audio API) |
+| `src/audio.ts` | Son de piano synthétisé et clics de métronome (Web Audio API) |
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 
