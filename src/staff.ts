@@ -187,21 +187,24 @@ export function renderIntervalStaff(
   notes: ResolvedNote[],
   harmonic: boolean,
   state: NoteState,
+  keySignature: KeySignature = 0, // armure à dessiner : les notes ne portent alors que les signes écrits
 ): void {
   container.innerHTML = '';
+  const width = INTERVAL_STAFF_WIDTH + 12 * Math.abs(keySignature);
   const renderer = new Renderer(container as HTMLDivElement, Renderer.Backends.SVG);
-  renderer.resize(INTERVAL_STAFF_WIDTH, INTERVAL_STAFF_HEIGHT);
+  renderer.resize(width, INTERVAL_STAFF_HEIGHT);
   const ctx = renderer.getContext();
 
   const svg = container.querySelector('svg')!;
-  svg.setAttribute('viewBox', `0 0 ${INTERVAL_STAFF_WIDTH} ${INTERVAL_STAFF_HEIGHT}`);
+  svg.setAttribute('viewBox', `0 0 ${width} ${INTERVAL_STAFF_HEIGHT}`);
   svg.removeAttribute('width');
   svg.removeAttribute('height');
   svg.removeAttribute('style');
   container.style.removeProperty('width');
   container.style.removeProperty('height');
 
-  const stave = new Stave(MARGIN, 10, INTERVAL_STAFF_WIDTH - 2 * MARGIN).addClef(clef);
+  const stave = new Stave(MARGIN, 10, width - 2 * MARGIN).addClef(clef);
+  if (keySignature) stave.addKeySignature(VEXFLOW_KEYS[keySignature]);
   stave.setContext(ctx).draw();
 
   const color = COLORS[state];

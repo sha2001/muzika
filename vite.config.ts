@@ -13,6 +13,7 @@ export default defineConfig({
         accords: resolve(import.meta.dirname, 'accords.html'),
         rythmes: resolve(import.meta.dirname, 'rythmes.html'),
         dictee: resolve(import.meta.dirname, 'dictee.html'),
+        relatives: resolve(import.meta.dirname, 'relatives.html'),
       },
     },
   },

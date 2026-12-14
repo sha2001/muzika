@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Tonalités relatives</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html">Dictée</a>
+          <a href="/relatives.html" aria-current="page">Relatives</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Tonalités relatives : une majeure et une mineure qui partagent la même armure.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Exercice
+          <select id="mode">
+            <option value="find">Trouver la relative</option>
+            <option value="melody">Majeur ou mineur ?</option>
+          </select>
+        </label>
+        <label>
+          Armures
+          <select id="max-accidentals">
+            <option value="2">Jusqu'à 2 ♯ ou ♭</option>
+            <option value="4" selected>Jusqu'à 4 ♯ ou ♭</option>
+            <option value="7">Toutes</option>
+          </select>
+        </label>
+        <label class="find-only">
+          Sens
+          <select id="direction">
+            <option value="to-minor">Majeure → relative mineure</option>
+            <option value="to-major">Mineure → relative majeure</option>
+            <option value="both" selected>Les deux</option>
+          </select>
+        </label>
+        <label class="melody-only">
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="question" class="question"></p>
+        <div id="pair-staff" class="interval-staff find-only" aria-label="Portée avec les deux toniques"></div>
+        <div id="melody-staff" class="staff melody-only" aria-label="Portée avec la mélodie"></div>
+        <div class="listen melody-only">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <div class="find-only">
+          <p id="step-letters" class="step-title">Tonique</p>
+          <div id="letters" class="letters" aria-label="Tonique"></div>
+          <p id="step-alterations" class="step-title">Altération</p>
+          <div id="alterations" class="letters" aria-label="Altération"></div>
+        </div>
+        <div id="modes" class="letters melody-only" aria-label="Tonalité"></div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Question suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Relatives :</strong> chaque armure correspond à deux tonalités, une majeure et une mineure. Elles utilisent les mêmes notes ; seule la tonique change.</p>
+          <p><strong>De la majeure vers la mineure :</strong> la tonique mineure est sur le 6e degré de la majeure, trois notes plus bas (une tierce mineure, 1 ton ½). Do majeur → La mineur.</p>
+          <p><strong>De la mineure vers la majeure :</strong> la tonique majeure est sur le 3e degré de la mineure, trois notes plus haut. La mineur → Do majeur.</p>
+          <p><strong>Majeur ou mineur ?</strong> Regarde la dernière note : une mélodie finit le plus souvent sur sa tonique. En mineur, la sensible (7e degré) est souvent haussée par un signe accidentel : Sol♯ en La mineur, Do♯ en Ré mineur.</p>
+          <table class="memo-table">
+            <thead><tr><th>Armure</th><th>Majeur</th><th>Mineur</th></tr></thead>
+            <tbody id="memo-rows"></tbody>
+          </table>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/relatives.ts"></script>
+  </body>
+</html>

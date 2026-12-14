@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant sept exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant huit exercices.
 
 ## Exercices
 
@@ -77,6 +77,15 @@ On entend une courte mélodie en noires (2, 3 ou 4 mesures) ; la première note 
 - Indices progressifs : réécouter, puis le sens et la taille du mouvement, puis le degré de la note.
 - À la fin, un récapitulatif donne chaque note avec son degré et les mouvements entre les notes. Séries de 5 dictées.
 
+### Tonalités relatives
+
+Deux exercices, au choix :
+
+- **Trouver la relative** : « Quelle est la relative mineure de Ré majeur ? ». On choisit la tonique (Do à Si), puis son altération. L'explication rappelle l'armure commune, le chemin d'une tonique à l'autre (trois notes, une tierce mineure) et montre les deux toniques sur la portée avec l'armure ; on entend l'accord de chaque tonique.
+- **Majeur ou mineur ?** : une mélodie est écrite avec une armure ; il faut dire si elle est dans la tonalité majeure ou dans sa relative mineure. Les indices : la note finale (la tonique, en vert) et, en mineur, la sensible haussée par un signe accidentel (en orange).
+- Options : armures jusqu'à 2, 4 ou 7 altérations ; sens de la question (majeure → mineure, mineure → majeure, les deux) ; clé pour les mélodies.
+- L'aide-mémoire donne les deux tonalités de chaque armure. Séries de 10 questions.
+
 ## Règles de solfège appliquées
 
 - L'armure altère toutes les notes de ce nom, à toutes les octaves.
@@ -93,7 +102,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`.
 
 Autres commandes :
 
@@ -116,6 +125,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `accords.html`, `src/accords.ts` | Page des accords |
 | `rythmes.html`, `src/rythmes.ts` | Page des rythmes |
 | `dictee.html`, `src/dictee.ts` | Page de la dictée musicale |
+| `relatives.html`, `src/relatives.ts` | Page des tonalités relatives |
 | `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
 | `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
 | `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
@@ -123,13 +133,14 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `src/chords.ts` | Accords : construction, renversements, noms et chiffrages |
 | `src/rhythms.ts` | Rythmes : figures, génération des mesures, comptage, évaluation des frappes |
 | `src/melody.ts` | Dictée : génération des mélodies tonales |
+| `src/relativekeys.ts` | Tonalités relatives : noms, chemin entre les toniques, questions |
 | `src/staff.ts` | Dessin des portées avec VexFlow |
 | `src/keyboard.ts` | Clavier de piano d'une octave |
 | `src/audio.ts` | Son de piano synthétisé et clics de métronome (Web Audio API) |
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 
