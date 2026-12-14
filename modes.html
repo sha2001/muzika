@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Modes</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html">Dictée</a>
+          <a href="/relatives.html">Relatives</a>
+          <a href="/cadences.html">Cadences</a>
+          <a href="/modes.html" aria-current="page">Modes</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Modes : les sept gammes qu'on obtient en jouant une gamme majeure à partir de chacun de ses degrés.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Exercice
+          <select id="mode">
+            <option value="read">Reconnaître le mode (lecture)</option>
+            <option value="ear">Reconnaître le mode (écoute)</option>
+            <option value="parent">Trouver la gamme mère</option>
+          </select>
+        </label>
+        <label>
+          Modes
+          <select id="modes">
+            <option value="common">Ionien, dorien, mixolydien, éolien</option>
+            <option value="all" selected>Les sept modes</option>
+          </select>
+        </label>
+        <label>
+          Toniques
+          <select id="tonics">
+            <option value="white">Notes de Do majeur (sans altération)</option>
+            <option value="c">Toujours Do</option>
+            <option value="all" selected>Toutes (gamme mère jusqu'à 4 ♯ ou ♭)</option>
+          </select>
+        </label>
+        <label class="staff-only">
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="question" class="question"></p>
+        <div id="staff" class="scale-staff" aria-label="Portée avec le mode"></div>
+        <div class="listen">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <div id="mode-buttons" class="letters recognize-only" aria-label="Mode"></div>
+        <div class="parent-only">
+          <p class="step-title">Tonique de la gamme mère</p>
+          <div id="letters" class="letters" aria-label="Tonique"></div>
+          <p id="step-alterations" class="step-title">Altération</p>
+          <div id="alterations" class="letters" aria-label="Altération"></div>
+        </div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Question suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p>Chaque mode commence sur un degré de la gamme majeure et en garde les notes. Sur les notes de Do majeur : Do ionien, Ré dorien, Mi phrygien, Fa lydien, Sol mixolydien, La éolien, Si locrien.</p>
+          <table class="memo-table">
+            <thead><tr><th>Mode</th><th>Degré</th><th>Écarts</th><th>Couleur</th></tr></thead>
+            <tbody id="memo-rows"></tbody>
+          </table>
+          <p><strong>Reconnaître un mode :</strong> regarde d'abord la tierce (tonique → 3e note) : majeure, le mode sonne majeur (ionien, lydien, mixolydien) ; mineure, il sonne mineur (dorien, phrygien, éolien, locrien). Compare ensuite avec la gamme majeure ou mineure de même tonique : la note qui change donne le mode.</p>
+          <p><strong>Trouver la gamme mère :</strong> le mode commence sur le degré indiqué de sa gamme majeure. Ré dorien (2e degré) : on descend d'une note → Do majeur. Si locrien (7e degré) : on monte d'une note → Do majeur.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/modes.ts"></script>
+  </body>
+</html>

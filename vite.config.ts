@@ -15,6 +15,7 @@ export default defineConfig({
         dictee: resolve(import.meta.dirname, 'dictee.html'),
         relatives: resolve(import.meta.dirname, 'relatives.html'),
         cadences: resolve(import.meta.dirname, 'cadences.html'),
+        modes: resolve(import.meta.dirname, 'modes.html'),
       },
     },
   },

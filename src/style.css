@@ -309,3 +309,8 @@ body[data-mode='find'] .melody-only, body[data-mode='melody'] .find-only { displ
 body[data-mode='ear'] .read-only { display: none !important; }
 .progression-staff { max-width: 560px; margin: 0 auto; }
 .ladder .degree.answer { border-color: #2563eb; color: #1e40af; }
+
+/* Page Modes */
+body[data-mode='parent'] .recognize-only, body:not([data-mode='parent']) .parent-only { display: none !important; }
+body[data-mode='ear'] .staff-only { display: none !important; }
+.ladder .degree.characteristic { border-color: #ea580c; color: #c2410c; font-weight: 700; }
