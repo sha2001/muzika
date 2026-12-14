@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant huit exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant neuf exercices.
 
 ## Exercices
 
@@ -86,6 +86,17 @@ Deux exercices, au choix :
 - Options : armures jusqu'à 2, 4 ou 7 altérations ; sens de la question (majeure → mineure, mineure → majeure, les deux) ; clé pour les mélodies.
 - L'aide-mémoire donne les deux tonalités de chaque armure. Séries de 10 questions.
 
+### Cadences
+
+Une phrase de quatre accords (I, un accord d'approche, puis la cadence) en accords serrés de trois sons, sur deux mesures. Il faut reconnaître la cadence formée par les deux derniers accords : parfaite (V – I à l'état fondamental), imparfaite (V⁶ – I ou V – I⁶), demi-cadence (… – V), plagale (IV – I) ou rompue (V – VI).
+
+- **Lire la cadence** : la phrase est écrite sur la portée ; en option, on nomme d'abord le degré des deux derniers accords (I, II, IV, V, VI).
+- **Écouter la cadence** : la phrase est jouée (avec une basse) ; la portée n'apparaît qu'après la réponse.
+- Tonalités : Do majeur ; majeures jusqu'à 2 ♯ ou ♭ ; majeures et mineures jusqu'à 2 ou 4 ♯ ou ♭. En mineur, l'accord de V contient la sensible haussée et le II (diminué) n'est pas utilisé.
+- Les accords s'enchaînent en bougeant le moins possible, sauf quand la cadence impose l'état fondamental ou un renversement.
+- Choix des cadences : parfaite, demi-cadence et plagale, ou les cinq.
+- L'explication donne les degrés et les notes de chaque accord, la position des accords de la cadence, sa règle et son effet (conclusive ou suspensive). Séries de 10 phrases.
+
 ## Règles de solfège appliquées
 
 - L'armure altère toutes les notes de ce nom, à toutes les octaves.
@@ -102,7 +113,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`, les cadences sur `/cadences.html`.
 
 Autres commandes :
 
@@ -126,6 +137,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `rythmes.html`, `src/rythmes.ts` | Page des rythmes |
 | `dictee.html`, `src/dictee.ts` | Page de la dictée musicale |
 | `relatives.html`, `src/relatives.ts` | Page des tonalités relatives |
+| `cadences.html`, `src/cadences.ts` | Page des cadences |
 | `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
 | `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
 | `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
@@ -134,13 +146,14 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `src/rhythms.ts` | Rythmes : figures, génération des mesures, comptage, évaluation des frappes |
 | `src/melody.ts` | Dictée : génération des mélodies tonales |
 | `src/relativekeys.ts` | Tonalités relatives : noms, chemin entre les toniques, questions |
+| `src/progressions.ts` | Cadences : phrases de quatre accords, renversements, enchaînement |
 | `src/staff.ts` | Dessin des portées avec VexFlow |
 | `src/keyboard.ts` | Clavier de piano d'une octave |
 | `src/audio.ts` | Son de piano synthétisé et clics de métronome (Web Audio API) |
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`, `progressions.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 

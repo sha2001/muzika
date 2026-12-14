@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Cadences</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html">Dictée</a>
+          <a href="/relatives.html">Relatives</a>
+          <a href="/cadences.html" aria-current="page">Cadences</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Cadences : reconnais la façon dont la phrase se termine.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Exercice
+          <select id="mode">
+            <option value="read">Lire la cadence</option>
+            <option value="ear">Écouter la cadence</option>
+          </select>
+        </label>
+        <label>
+          Tonalités
+          <select id="keys">
+            <option value="c">Do majeur</option>
+            <option value="major2">Majeures, jusqu'à 2 ♯ ou ♭</option>
+            <option value="all2" selected>Majeures et mineures, jusqu'à 2 ♯ ou ♭</option>
+            <option value="all4">Majeures et mineures, jusqu'à 4 ♯ ou ♭</option>
+          </select>
+        </label>
+        <label>
+          Cadences
+          <select id="types">
+            <option value="basic">Parfaite, demi-cadence, plagale</option>
+            <option value="all" selected>Les cinq cadences</option>
+          </select>
+        </label>
+        <label class="read-only"><input type="checkbox" id="degrees" checked /> Nommer d'abord les degrés</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="key-info" class="key-info"></p>
+        <div id="staff" class="staff progression-staff" aria-label="Portée avec les accords"></div>
+        <div class="listen">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <p id="step-degrees" class="step-title">Degré</p>
+        <div id="degree-buttons" class="letters" aria-label="Degré de l'accord"></div>
+        <p id="step-types" class="step-title">Cadence</p>
+        <div id="type-buttons" class="letters" aria-label="Cadence"></div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Phrase suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p>Une <strong>cadence</strong> est l'enchaînement des deux derniers accords d'une phrase. Elle peut être <strong>conclusive</strong> (la phrase semble terminée) ou <strong>suspensive</strong> (on attend une suite).</p>
+          <table class="memo-table">
+            <thead><tr><th>Cadence</th><th>Accords</th><th>Effet</th></tr></thead>
+            <tbody>
+              <tr><td>Parfaite</td><td>V – I, les deux à l'état fondamental</td><td>conclusive, la plus forte</td></tr>
+              <tr><td>Imparfaite</td><td>V – I, un des deux accords renversé</td><td>conclusive, plus faible</td></tr>
+              <tr><td>Demi-cadence</td><td>… – V (I – V, II – V, IV – V)</td><td>suspensive</td></tr>
+              <tr><td>Plagale</td><td>IV – I</td><td>conclusive, douce (« Amen »)</td></tr>
+              <tr><td>Rompue</td><td>V – VI</td><td>suspensive, surprise : on attendait I</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Trouver le degré d'un accord :</strong> range ses notes en tierces ; la plus grave de cet empilement est la fondamentale. Son rang dans la gamme donne le degré : en Do majeur, Sol Si Ré a pour fondamentale Sol, 5e note de la gamme : c'est V.</p>
+          <p><strong>État fondamental ou renversé :</strong> regarde la note la plus grave. Si c'est la fondamentale, l'accord est à l'état fondamental ; sinon il est renversé (V⁶ : la tierce à la basse ; V⁶₄ : la quinte à la basse).</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/cadences.ts"></script>
+  </body>
+</html>

@@ -402,3 +402,77 @@ export function renderRhythmStaff(container: HTMLElement, timeSignature: string,
     svg.append(box);
   }
 }
+
+/** Un accord de la phrase à dessiner. */
+export interface ProgressionStaffChord {
+  notes: ResolvedNote[]; // de la plus grave à la plus aiguë
+  state: NoteState; // 'current' : surligné
+  label?: string; // degré, écrit sous l'accord
+}
+
+const PROGRESSION_WIDTH = 560;
+const PROGRESSION_HEIGHT = 170;
+
+/** Portée en clé de sol avec armure : deux accords (blanches) par mesure. */
+export function renderProgressionStaff(
+  container: HTMLElement,
+  keySignature: KeySignature,
+  measures: ProgressionStaffChord[][],
+): void {
+  container.innerHTML = '';
+  const renderer = new Renderer(container as HTMLDivElement, Renderer.Backends.SVG);
+  renderer.resize(PROGRESSION_WIDTH, PROGRESSION_HEIGHT);
+  const ctx = renderer.getContext();
+
+  const svg = container.querySelector('svg')!;
+  svg.setAttribute('viewBox', `0 0 ${PROGRESSION_WIDTH} ${PROGRESSION_HEIGHT}`);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
+  svg.removeAttribute('style');
+  container.style.removeProperty('width');
+  container.style.removeProperty('height');
+
+  const first = new Stave(MARGIN, 20, PROGRESSION_WIDTH).addClef('treble')
+    .addKeySignature(VEXFLOW_KEYS[keySignature]).addTimeSignature('4/4');
+  const header = first.getNoteStartX() - MARGIN;
+  const noteArea = (PROGRESSION_WIDTH - 2 * MARGIN - header) / measures.length;
+
+  let x = MARGIN;
+  const highlights: { note: StaveNote; stave: Stave }[] = [];
+  measures.forEach((measure, m) => {
+    const stave = m === 0 ? first.setWidth(header + noteArea) : new Stave(x, 20, noteArea);
+    if (m === measures.length - 1) stave.setEndBarType(Barline.type.END);
+    stave.setContext(ctx).draw();
+    x += stave.getWidth();
+
+    const notes = measure.map((chord) => {
+      const color = COLORS[chord.state === 'current' ? 'pending' : chord.state];
+      const staveNote = new StaveNote({
+        keys: chord.notes.map((n) => `${n.letter.toLowerCase()}/${n.octave}`),
+        duration: 'h',
+        clef: 'treble',
+        autoStem: true,
+      });
+      chord.notes.forEach((note, i) => {
+        if (note.accidental) staveNote.addModifier(new Accidental(ACCIDENTAL_CODE[note.accidental]).setStyle({ fillStyle: color }), i);
+      });
+      if (chord.label) {
+        const label = new Annotation(chord.label)
+          .setVerticalJustification(AnnotationVerticalJustify.BOTTOM)
+          .setFont('Academico', 15, 'bold');
+        label.setStyle({ fillStyle: color });
+        staveNote.addModifier(label, 0);
+      }
+      staveNote.setStyle({ fillStyle: color, strokeStyle: color });
+      staveNote.setLedgerLineStyle({ strokeStyle: color, lineWidth: 1.4 });
+      if (chord.state === 'current') highlights.push({ note: staveNote, stave });
+      return staveNote;
+    });
+
+    const voice = new Voice({ numBeats: 4, beatValue: 4 }).addTickables(notes);
+    new Formatter().joinVoices([voice]).formatToStave([voice], stave);
+    voice.draw(ctx, stave);
+  });
+
+  highlights.forEach((highlight) => drawHighlight(svg, highlight));
+}
