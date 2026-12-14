@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Dictée</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html" aria-current="page">Dictée</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Dictée musicale : écoute la mélodie et retrouve ses notes au clavier.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Tonalités
+          <select id="keys">
+            <option value="c">Do majeur</option>
+            <option value="major2">Majeures, jusqu'à 2 ♯ ou ♭</option>
+            <option value="all2">Majeures et mineures, jusqu'à 2 ♯ ou ♭</option>
+            <option value="all3">Majeures et mineures, jusqu'à 3 ♯ ou ♭</option>
+          </select>
+        </label>
+        <label>
+          Mouvement
+          <select id="motion">
+            <option value="steps">Notes voisines (secondes)</option>
+            <option value="thirds">Avec des tierces</option>
+            <option value="leaps">Avec des sauts (quarte, quinte, octave)</option>
+          </select>
+        </label>
+        <label>
+          Mesures
+          <select id="measures">
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="labels" checked /> Noms sur le clavier</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="key-info" class="key-info"></p>
+        <div id="staff" class="staff" aria-label="Portée de la dictée"></div>
+        <div class="listen dictation-controls">
+          <button type="button" id="play-key" class="secondary">▶ Tonalité</button>
+          <button type="button" id="play-melody" class="secondary">▶ Mélodie</button>
+          <button type="button" id="play-step" class="secondary">▶ Dernière note trouvée + suivante</button>
+        </div>
+        <div id="answer-zone" class="answer-zone static">
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+          <p id="progress" class="progress"></p>
+          <div id="keyboard" class="show-labels" aria-label="Clavier de piano"></div>
+        </div>
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Dictée suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Avant de commencer :</strong> écoute la tonalité (l'accord de la tonique) et chante la tonique. La première note de la mélodie est donnée sur la portée.</p>
+          <p><strong>Note par note :</strong> pour chaque note, demande-toi d'abord si elle monte, descend ou reste sur place, puis de combien : une seconde (note voisine), une tierce (on saute une note), une quarte, une quinte…</p>
+          <p><strong>Repères :</strong> les notes de l'accord de la tonique (degrés I, III et V) sont des points d'appui. La sensible (VIIe degré) monte souvent vers la tonique, à un demi-ton. Les mélodies finissent sur la tonique.</p>
+          <p>Le bouton « Dernière note trouvée + suivante » rejoue seulement le passage à trouver.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/dictee.ts"></script>
+  </body>
+</html>

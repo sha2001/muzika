@@ -12,6 +12,7 @@ export default defineConfig({
         gammes: resolve(import.meta.dirname, 'gammes.html'),
         accords: resolve(import.meta.dirname, 'accords.html'),
         rythmes: resolve(import.meta.dirname, 'rythmes.html'),
+        dictee: resolve(import.meta.dirname, 'dictee.html'),
       },
     },
   },

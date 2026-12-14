@@ -40,6 +40,7 @@ export function renderStaff(
   keySignature: KeySignature,
   measures: ResolvedNote[][],
   states: NoteState[],
+  hidden: boolean[] = [], // notes à deviner : dessinées invisibles, seule leur place est réservée
 ): void {
   container.innerHTML = '';
   const lines = Math.ceil(measures.length / MEASURES_PER_LINE);
@@ -85,18 +86,19 @@ export function renderStaff(
     x += stave.getWidth();
 
     const notes = measure.map((note) => {
+      const isHidden = hidden[index] ?? false;
       const state = states[index++];
-      const color = COLORS[state];
+      const color = isHidden ? 'transparent' : COLORS[state];
       const staveNote = new StaveNote({
         keys: [`${note.letter.toLowerCase()}/${note.octave}`],
         duration: 'q',
         clef,
         autoStem: true,
       });
-      if (note.accidental) {
+      if (note.accidental && !isHidden) {
         staveNote.addModifier(new Accidental(ACCIDENTAL_CODE[note.accidental]).setStyle({ fillStyle: color }), 0);
       }
-      if (state === 'correct' || state === 'corrected') {
+      if ((state === 'correct' || state === 'corrected') && !isHidden) {
         const label = new Annotation(noteName(note))
           .setVerticalJustification(AnnotationVerticalJustify.BOTTOM)
           .setFont('Academico', 15, 'bold');

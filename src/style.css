@@ -291,3 +291,10 @@ body[data-mode='complete'] .tap-only, body[data-mode='tap'] .complete-only { dis
 .beat-groups .plus { color: var(--muted); }
 .figure-chip { padding: 2px 8px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
 .figure-chip.answer { border-color: #16a34a; color: #15803d; font-weight: 700; }
+
+/* Page Dictée */
+.dictation-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 8px; }
+.melody-ladder .degree { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.melody-ladder .degree small { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+.melody-ladder .degree.missed { border-color: #ea580c; color: #c2410c; }
+.answer-zone.static { position: static; box-shadow: none; }
