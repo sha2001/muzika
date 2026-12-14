@@ -1,11 +1,12 @@
 // Petit synthé façon piano avec la Web Audio API.
 let audio: AudioContext | null = null;
 
-export function playMidi(midi: number, duration = 1.2): void {
+/** Joue une note ; `delay` (en secondes) permet d'enchaîner plusieurs notes. */
+export function playMidi(midi: number, duration = 1.2, delay = 0): void {
   audio ??= new AudioContext();
   if (audio.state === 'suspended') void audio.resume();
 
-  const now = audio.currentTime;
+  const now = audio.currentTime + delay;
   const frequency = 440 * 2 ** ((midi - 69) / 12);
   const output = audio.createGain();
   output.gain.setValueAtTime(0.0001, now);

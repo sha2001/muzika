@@ -2,7 +2,7 @@
 import {
   Accidental, Annotation, AnnotationVerticalJustify, Barline, Formatter, Renderer, Stave, StaveNote, Voice,
 } from 'vexflow/bravura';
-import { keySignatureNotes, noteName, type Clef, type KeySignature, type Letter, type ResolvedNote } from './music';
+import { keySignatureNotes, noteName, staffIndex, type Clef, type KeySignature, type Letter, type ResolvedNote } from './music';
 
 export type NoteState = 'pending' | 'current' | 'correct' | 'corrected';
 
@@ -169,4 +169,71 @@ export function renderKeySignatureStaff(
   keySignatureNotes(keySignature).forEach((letter, i) => {
     if (found.includes(letter)) glyphs[i]?.style.setProperty('fill', COLORS.correct);
   });
+}
+
+const INTERVAL_STAFF_WIDTH = 260;
+const INTERVAL_STAFF_HEIGHT = 150;
+
+/**
+ * Portée de l'exercice sur les intervalles : deux rondes l'une après l'autre (mélodique)
+ * ou superposées (harmonique), sans armure.
+ */
+export function renderIntervalStaff(
+  container: HTMLElement,
+  clef: Clef,
+  notes: [ResolvedNote, ResolvedNote],
+  harmonic: boolean,
+  state: NoteState,
+): void {
+  container.innerHTML = '';
+  const renderer = new Renderer(container as HTMLDivElement, Renderer.Backends.SVG);
+  renderer.resize(INTERVAL_STAFF_WIDTH, INTERVAL_STAFF_HEIGHT);
+  const ctx = renderer.getContext();
+
+  const svg = container.querySelector('svg')!;
+  svg.setAttribute('viewBox', `0 0 ${INTERVAL_STAFF_WIDTH} ${INTERVAL_STAFF_HEIGHT}`);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
+  svg.removeAttribute('style');
+  container.style.removeProperty('width');
+  container.style.removeProperty('height');
+
+  const stave = new Stave(MARGIN, 10, INTERVAL_STAFF_WIDTH - 2 * MARGIN).addClef(clef);
+  stave.setContext(ctx).draw();
+
+  const color = COLORS[state];
+  const done = state === 'correct' || state === 'corrected';
+  const key = (note: ResolvedNote) => `${note.letter.toLowerCase()}/${note.octave}`;
+  const style = (staveNote: StaveNote) => {
+    staveNote.setStyle({ fillStyle: color, strokeStyle: color });
+    staveNote.setLedgerLineStyle({ strokeStyle: color, lineWidth: 1.4 });
+    return staveNote;
+  };
+  const label = (text: string) => new Annotation(text)
+    .setVerticalJustification(AnnotationVerticalJustify.BOTTOM)
+    .setFont('Academico', 13, 'bold')
+    .setStyle({ fillStyle: color });
+
+  let staveNotes: StaveNote[];
+  if (harmonic) {
+    // Les deux notes forment un accord ; VexFlow décale lui-même les têtes d'une seconde.
+    const sorted = [...notes].sort((a, b) => staffIndex(a.letter, a.octave) - staffIndex(b.letter, b.octave));
+    const chord = new StaveNote({ keys: sorted.map(key), duration: 'w', clef });
+    sorted.forEach((note, i) => {
+      if (note.accidental) chord.addModifier(new Accidental(ACCIDENTAL_CODE[note.accidental]).setStyle({ fillStyle: color }), i);
+    });
+    if (done) chord.addModifier(label(sorted.map(noteName).join(' – ')), 0);
+    staveNotes = [style(chord)];
+  } else {
+    staveNotes = notes.map((note) => {
+      const staveNote = new StaveNote({ keys: [key(note)], duration: 'w', clef });
+      if (note.accidental) staveNote.addModifier(new Accidental(ACCIDENTAL_CODE[note.accidental]).setStyle({ fillStyle: color }), 0);
+      if (done) staveNote.addModifier(label(noteName(note)), 0);
+      return style(staveNote);
+    });
+  }
+
+  const voice = new Voice({ numBeats: 4 * staveNotes.length, beatValue: 4 }).addTickables(staveNotes);
+  new Formatter().joinVoices([voice]).formatToStave([voice], stave);
+  voice.draw(ctx, stave);
 }

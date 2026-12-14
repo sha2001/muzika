@@ -1,0 +1,89 @@
+# Muzika
+
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant trois exercices.
+
+## Exercices
+
+### Lecture de notes
+
+Une portée affiche une série de notes ; il faut identifier chacune en cliquant la bonne touche d'un clavier de piano d'une octave.
+
+- Clé de sol ou clé de fa, avec des notes sur deux lignes supplémentaires au-dessus et en dessous de la portée.
+- Armure au choix (de 7 bémols à 7 dièses) ou aléatoire.
+- De 1 à 8 mesures en 4/4 ; la portée passe à la ligne toutes les 2 mesures.
+- Altérations accidentelles (dièse, bémol, bécarre), activables ou non. Leur fréquence baisse quand l'armure est chargée.
+- Le clavier d'une octave compte une réponse juste quelle que soit l'octave de la note ; Do♯ et Ré♭ sont la même touche.
+- Chaque touche joue le son de la note. Une fois trouvée, la note prend son nom sous la portée : en vert du premier coup, en orange après une erreur.
+- Quand la réponse dépend de l'armure ou d'un signe écrit plus tôt dans la mesure, un message explique pourquoi ; après deux erreurs, un indice est donné.
+
+### Armures
+
+Une portée n'affiche que la clé et une armure ; il faut cliquer les notes qu'elle altère.
+
+- Dièses, bémols ou les deux ; clé de sol ou de fa.
+- Option « Dans l'ordre de l'armure » (Fa Do Sol Ré La Mi Si pour les dièses, l'inverse pour les bémols).
+- Les altérations trouvées passent en vert sur la portée ; la tonalité majeure et mineure relative est donnée à la fin.
+- Un aide-mémoire rappelle l'ordre des altérations et comment trouver la tonalité.
+
+### Intervalles
+
+Deux notes s'affichent sur la portée ; il faut nommer l'intervalle (seconde à octave), puis sa qualité.
+
+- Présentation mélodique ascendante, mélodique descendante, harmonique (notes ensemble), ou un mélange.
+- Trois niveaux : le nom seulement ; le nom et la qualité (majeure, mineure, juste, et le triton Fa–Si) ; avec altérations, qui ajoute des intervalles augmentés et diminués.
+- La qualité ne se demande qu'une fois le nom trouvé, et seules les qualités possibles sont proposées (une quinte est juste, diminuée ou augmentée, jamais majeure).
+- Séries de 10 intervalles. Le bouton « Écouter » joue l'intervalle, qui est aussi joué une fois trouvé, avec son nombre de tons.
+- Une fois l'intervalle trouvé, une explication pas à pas montre comment l'obtenir : les noms de notes à compter (avec les tons et demi-tons entre eux), l'intervalle sans altération, l'effet de chaque altération, puis comment construire cet intervalle au-dessus de la note grave.
+- Un aide-mémoire donne la méthode pour compter et un tableau des tons par intervalle.
+
+## Règles de solfège appliquées
+
+- L'armure altère toutes les notes de ce nom, à toutes les octaves.
+- Une altération accidentelle vaut pour la même note, à la même octave, jusqu'à la fin de la mesure, et remplace l'armure.
+- Un bécarre annule l'armure ou une altération écrite plus tôt dans la mesure.
+- Mi♯, Si♯, Do♭ et Fa♭ ne sont jamais écrits en altération accidentelle ; ils n'apparaissent que lorsque l'armure les impose.
+
+## Démarrer
+
+Il faut [Node.js](https://nodejs.org/) 22.12 ou plus récent (24 ou 26 conviennent aussi).
+
+```bash
+npm install
+npm run dev
+```
+
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`.
+
+Autres commandes :
+
+| Commande | Rôle |
+|---|---|
+| `npm test` | Lance les tests unitaires (Vitest) |
+| `npm run build` | Vérifie les types et construit le site dans `dist/` |
+| `npm run preview` | Sert le site construit |
+
+Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pour que `package-lock.json` ne dépende d'aucun registre privé.
+
+## Organisation du code
+
+| Fichier | Contenu |
+|---|---|
+| `index.html`, `src/main.ts` | Page de lecture de notes |
+| `armures.html`, `src/armures.ts` | Page des armures |
+| `intervalles.html`, `src/intervalles.ts` | Page des intervalles |
+| `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
+| `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
+| `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
+| `src/staff.ts` | Dessin des portées avec VexFlow |
+| `src/keyboard.ts` | Clavier de piano d'une octave |
+| `src/audio.ts` | Son de piano synthétisé (Web Audio API) |
+| `src/style.css` | Styles communs aux pages |
+| `src/*.test.ts` | Tests de la logique musicale |
+
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+
+## Technologies
+
+- [Vite](https://vite.dev/) et TypeScript, sans framework.
+- [VexFlow](https://www.vexflow.com/) pour la notation musicale. La police Bravura est incluse dans le build : l'application fonctionne sans accès réseau.
+- Web Audio API pour le son.

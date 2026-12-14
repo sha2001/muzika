@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         lecture: resolve(import.meta.dirname, 'index.html'),
         armures: resolve(import.meta.dirname, 'armures.html'),
+        intervalles: resolve(import.meta.dirname, 'intervalles.html'),
       },
     },
   },

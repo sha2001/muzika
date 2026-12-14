@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Intervalles</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html" aria-current="page">Intervalles</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Intervalles : nomme l'intervalle entre les deux notes.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Présentation
+          <select id="presentation">
+            <option value="ascending">Mélodique ascendant</option>
+            <option value="descending">Mélodique descendant</option>
+            <option value="harmonic">Harmonique (notes ensemble)</option>
+            <option value="mixed">Mélange</option>
+          </select>
+        </label>
+        <label>
+          Niveau
+          <select id="level">
+            <option value="number">Nom seulement (tierce, quinte…)</option>
+            <option value="quality" selected>Nom et qualité (majeure, juste…)</option>
+            <option value="accidentals">Avec altérations</option>
+          </select>
+        </label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <div id="interval-staff" class="interval-staff" aria-label="Portée avec deux notes"></div>
+        <div class="listen">
+          <button type="button" id="listen" class="secondary">▶ Écouter</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <div id="numbers" class="letters" aria-label="Nom de l'intervalle"></div>
+        <div id="qualities" class="letters qualities" aria-label="Qualité de l'intervalle"></div>
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Intervalle suivant</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Le nom</strong> se trouve en comptant toutes les notes de la première à la dernière, les deux comprises : Do → Mi = Do Ré Mi = tierce.</p>
+          <p><strong>La qualité</strong> dépend du nombre de tons :</p>
+          <table class="memo-table">
+            <thead><tr><th>Intervalle</th><th>Mineure / diminuée</th><th>Majeure / juste</th></tr></thead>
+            <tbody>
+              <tr><td>Seconde</td><td>m : ½ ton (Mi–Fa)</td><td>M : 1 ton (Do–Ré)</td></tr>
+              <tr><td>Tierce</td><td>m : 1 ton et demi (Ré–Fa)</td><td>M : 2 tons (Do–Mi)</td></tr>
+              <tr><td>Quarte</td><td>—</td><td>J : 2 tons et demi (Do–Fa)</td></tr>
+              <tr><td>Quinte</td><td>dim : 3 tons (Si–Fa)</td><td>J : 3 tons et demi (Do–Sol)</td></tr>
+              <tr><td>Sixte</td><td>m : 4 tons (Mi–Do)</td><td>M : 4 tons et demi (Do–La)</td></tr>
+              <tr><td>Septième</td><td>m : 5 tons (Ré–Do)</td><td>M : 5 tons et demi (Do–Si)</td></tr>
+              <tr><td>Octave</td><td>—</td><td>J : 6 tons (Do–Do)</td></tr>
+            </tbody>
+          </table>
+          <p>Un intervalle <strong>augmenté</strong> a un demi-ton de plus que le majeur ou le juste ; un intervalle <strong>diminué</strong> a un demi-ton de moins que le mineur ou le juste. Quartes, quintes et octaves ne sont jamais majeures ni mineures.</p>
+          <p>Repère entre notes naturelles : seuls Mi–Fa et Si–Do sont séparés d'un demi-ton ; Fa–Si est la seule quarte augmentée (triton).</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/intervalles.ts"></script>
+  </body>
+</html>
