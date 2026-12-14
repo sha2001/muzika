@@ -237,3 +237,61 @@ export function renderIntervalStaff(
   new Formatter().joinVoices([voice]).formatToStave([voice], stave);
   voice.draw(ctx, stave);
 }
+
+const SCALE_STAFF_WIDTH = 520;
+const SCALE_STAFF_HEIGHT = 160;
+
+/** Une note de gamme à dessiner : position, altération, et si son altération est déjà connue. */
+export interface ScaleStaffNote {
+  letter: Letter;
+  octave: number;
+  alteration: number;
+  revealed: boolean; // l'altération est affichée (tonique, ou degré déjà trouvé)
+  state: NoteState;
+  label?: string; // nom écrit sous la note
+}
+
+/** Portée de l'exercice sur les gammes : huit rondes sans armure, la note en cours surlignée. */
+export function renderScaleStaff(container: HTMLElement, clef: Clef, notes: ScaleStaffNote[]): void {
+  container.innerHTML = '';
+  const renderer = new Renderer(container as HTMLDivElement, Renderer.Backends.SVG);
+  renderer.resize(SCALE_STAFF_WIDTH, SCALE_STAFF_HEIGHT);
+  const ctx = renderer.getContext();
+
+  const svg = container.querySelector('svg')!;
+  svg.setAttribute('viewBox', `0 0 ${SCALE_STAFF_WIDTH} ${SCALE_STAFF_HEIGHT}`);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
+  svg.removeAttribute('style');
+  container.style.removeProperty('width');
+  container.style.removeProperty('height');
+
+  const stave = new Stave(MARGIN, 15, SCALE_STAFF_WIDTH - 2 * MARGIN).addClef(clef);
+  stave.setEndBarType(Barline.type.END).setContext(ctx).draw();
+
+  let highlight: { note: StaveNote; stave: Stave } | null = null;
+  const staveNotes = notes.map((note) => {
+    const color = COLORS[note.state];
+    const staveNote = new StaveNote({ keys: [`${note.letter.toLowerCase()}/${note.octave}`], duration: 'w', clef });
+    if (note.revealed && note.alteration !== 0) {
+      const code = note.alteration === 1 ? ACCIDENTAL_CODE.sharp : ACCIDENTAL_CODE.flat;
+      staveNote.addModifier(new Accidental(code).setStyle({ fillStyle: color }), 0);
+    }
+    if (note.label) {
+      const label = new Annotation(note.label)
+        .setVerticalJustification(AnnotationVerticalJustify.BOTTOM)
+        .setFont('Academico', 13, 'bold');
+      label.setStyle({ fillStyle: color });
+      staveNote.addModifier(label, 0);
+    }
+    staveNote.setStyle({ fillStyle: color, strokeStyle: color });
+    staveNote.setLedgerLineStyle({ strokeStyle: color, lineWidth: 1.4 });
+    if (note.state === 'current') highlight = { note: staveNote, stave };
+    return staveNote;
+  });
+
+  const voice = new Voice({ numBeats: 4 * staveNotes.length, beatValue: 4 }).addTickables(staveNotes);
+  new Formatter().joinVoices([voice]).formatToStave([voice], stave);
+  voice.draw(ctx, stave);
+  if (highlight) drawHighlight(svg, highlight);
+}

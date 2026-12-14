@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Gammes</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html" aria-current="page">Gammes</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Gammes : construis la gamme en choisissant l'altération de chaque note.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Gammes
+          <select id="types">
+            <option value="major">Majeures</option>
+            <option value="natural-minor">Mineures naturelles</option>
+            <option value="harmonic-minor">Mineures harmoniques</option>
+            <option value="melodic-minor">Mineures mélodiques</option>
+            <option value="all">Toutes</option>
+          </select>
+        </label>
+        <label>
+          Armure
+          <select id="max-accidentals">
+            <option value="2">Jusqu'à 2 altérations</option>
+            <option value="4" selected>Jusqu'à 4 altérations</option>
+            <option value="7">Toutes (jusqu'à 7)</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="structure" checked /> Afficher la structure</label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <h2 id="scale-name" class="scale-name"></h2>
+        <div id="scale-staff" class="scale-staff" aria-label="Portée avec la gamme"></div>
+        <div id="ladder" class="ladder scale-ladder" aria-label="Structure de la gamme"></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <div id="answers" class="letters" aria-label="Altération de la note">
+          <button type="button" class="letter" data-alteration="-1">♭ Bémol</button>
+          <button type="button" class="letter" data-alteration="0">Sans altération</button>
+          <button type="button" class="letter" data-alteration="1">♯ Dièse</button>
+        </div>
+
+        <section id="summary" class="explanation" aria-label="Bilan de la gamme" hidden></section>
+        <div class="next">
+          <button type="button" id="listen" class="secondary" hidden>▶ Écouter la gamme</button>
+        </div>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Gamme suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Méthode :</strong> chaque note de la gamme prend le nom suivant (Do, Ré, Mi…), sans en sauter ni en répéter. On choisit ensuite l'altération qui donne le bon écart avec la note précédente.</p>
+          <table class="memo-table">
+            <thead><tr><th>Gamme</th><th>Écarts entre les degrés</th></tr></thead>
+            <tbody>
+              <tr><td>Majeure</td><td>1 – 1 – ½ – 1 – 1 – 1 – ½</td></tr>
+              <tr><td>Mineure naturelle</td><td>1 – ½ – 1 – 1 – ½ – 1 – 1</td></tr>
+              <tr><td>Mineure harmonique</td><td>1 – ½ – 1 – 1 – ½ – 1½ – ½ (7e degré haussé)</td></tr>
+              <tr><td>Mineure mélodique</td><td>1 – ½ – 1 – 1 – 1 – 1 – ½ en montant (6e et 7e haussés)</td></tr>
+            </tbody>
+          </table>
+          <p>Entre notes sans altération, seuls Mi–Fa et Si–Do sont à ½ ton ; les autres notes voisines sont à 1 ton. Un ♯ sur la note du haut agrandit l'écart d'½ ton, un ♭ le réduit.</p>
+          <p>Les altérations d'une gamme majeure, ou mineure naturelle, sont exactement celles de son armure.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/gammes.ts"></script>
+  </body>
+</html>

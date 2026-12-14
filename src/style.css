@@ -78,7 +78,7 @@ header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 .key-info { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 .staff svg { display: block; width: 100%; height: auto; }
-.staff .current-note { fill: rgb(37 99 235 / 0.1); }
+.current-note { fill: rgb(37 99 235 / 0.1); }
 
 /* Message et clavier restent visibles en bas de l'écran quand la portée est longue. */
 .answer-zone {
@@ -253,3 +253,13 @@ header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 }
 .ladder .gap { font-size: 0.78rem; color: var(--muted); padding: 0 2px; }
 .ladder .gap.half { color: #c2410c; font-weight: 700; }
+
+/* Page Gammes */
+.scale-name { margin: 4px 0 0; text-align: center; font-size: 1.3rem; }
+.scale-staff { max-width: 640px; margin: 0 auto; }
+.scale-staff svg { display: block; width: 100%; height: auto; }
+.scale-ladder { justify-content: center; margin: 4px 0 8px; gap: 3px; }
+.scale-ladder .degree { padding: 3px 7px; }
+.ladder .degree.current { border-color: var(--accent); background: #eef3ff; color: var(--accent); }
+.ladder .gap.wide { color: #7c3aed; font-weight: 700; }
+#listen { margin-top: 12px; }
