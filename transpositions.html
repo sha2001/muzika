@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzika — Transpositions</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="nav" aria-label="Exercices">
+          <a href="/">Lecture de notes</a>
+          <a href="/armures.html">Armures</a>
+          <a href="/intervalles.html">Intervalles</a>
+          <a href="/gammes.html">Gammes</a>
+          <a href="/accords.html">Accords</a>
+          <a href="/rythmes.html">Rythmes</a>
+          <a href="/dictee.html">Dictée</a>
+          <a href="/relatives.html">Relatives</a>
+          <a href="/cadences.html">Cadences</a>
+          <a href="/modes.html">Modes</a>
+          <a href="/transpositions.html" aria-current="page">Transpositions</a>
+        </nav>
+        <h1>Muzika</h1>
+        <p class="subtitle">Transpositions : réécrire une mélodie plus haut ou plus bas, dans une nouvelle tonalité.</p>
+      </header>
+
+      <section class="options" aria-label="Options">
+        <label>
+          Clé
+          <select id="clef">
+            <option value="treble">Clé de sol</option>
+            <option value="bass">Clé de fa</option>
+          </select>
+        </label>
+        <label>
+          Tonalités de départ
+          <select id="keys">
+            <option value="c">Do majeur</option>
+            <option value="major2" selected>Majeures, jusqu'à 2 ♯ ou ♭</option>
+            <option value="all2">Majeures et mineures, jusqu'à 2 ♯ ou ♭</option>
+          </select>
+        </label>
+        <label>
+          Intervalles
+          <select id="intervals">
+            <option value="small">Secondes et tierces</option>
+            <option value="fourths" selected>Quartes et quintes justes</option>
+            <option value="all">Tous (de la 2de mineure à la 5te juste)</option>
+          </select>
+        </label>
+        <label>
+          Sens
+          <select id="direction">
+            <option value="up">Plus haut</option>
+            <option value="down">Plus bas</option>
+            <option value="both" selected>Les deux</option>
+          </select>
+        </label>
+        <label>
+          Armure d'arrivée
+          <select id="max-key">
+            <option value="2">Jusqu'à 2 ♯ ou ♭</option>
+            <option value="4" selected>Jusqu'à 4 ♯ ou ♭</option>
+            <option value="6">Jusqu'à 6 ♯ ou ♭</option>
+          </select>
+        </label>
+        <button type="button" id="new-series" class="primary">Nouvelle série</button>
+      </section>
+
+      <section class="card">
+        <p id="question" class="question"></p>
+        <p id="source-title" class="staff-title"></p>
+        <div id="source" class="staff" aria-label="Mélodie originale"></div>
+        <p id="target-title" class="staff-title"></p>
+        <div id="target" class="staff" aria-label="Mélodie transposée"></div>
+        <div class="listen">
+          <button type="button" id="play-source" class="secondary">▶ Original</button>
+          <button type="button" id="play-target" class="secondary">▶ Transposition</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="progress" class="progress"></p>
+
+        <p id="step-letters" class="step-title"></p>
+        <div id="letters" class="letters" aria-label="Nom de la note"></div>
+        <p id="step-alterations" class="step-title">Altération</p>
+        <div id="alterations" class="letters" aria-label="Altération"></div>
+
+        <section id="explanation" class="explanation" aria-label="Explication" hidden></section>
+        <div class="next">
+          <button type="button" id="next" class="primary" hidden>Transposition suivante</button>
+        </div>
+
+        <details class="memo">
+          <summary>Aide-mémoire</summary>
+          <p><strong>Transposer</strong>, c'est déplacer toutes les notes d'une mélodie du même intervalle. La mélodie garde son dessin : seule la hauteur change.</p>
+          <p><strong>1. La nouvelle tonalité :</strong> on transpose d'abord la tonique. Une quarte juste plus haut depuis Sol : on compte 4 notes (Sol, La, Si, Do), puis on vérifie l'écart (2 tons et demi) → Do majeur. La nouvelle armure est celle de cette tonalité.</p>
+          <p><strong>2. Les notes :</strong> chaque note avance du même nombre de notes. On peut aussi penser en degrés : le Ve degré de Sol majeur (Ré) devient le Ve degré de Do majeur (Sol).</p>
+          <p><strong>3. Les altérations :</strong> la nouvelle armure donne la plupart d'entre elles. Un signe écrit dans l'original (par exemple la sensible haussée en mineur) se retrouve dans la transposition, avec le signe qu'il faut dans la nouvelle armure : un dièse peut devenir un bécarre, et inversement.</p>
+          <table class="memo-table">
+            <thead><tr><th>Intervalle</th><th>Notes à compter</th><th>Écart</th></tr></thead>
+            <tbody>
+              <tr><td>2de mineure</td><td>2</td><td>½ ton</td></tr>
+              <tr><td>2de majeure</td><td>2</td><td>1 ton</td></tr>
+              <tr><td>3ce mineure</td><td>3</td><td>1 ton et demi</td></tr>
+              <tr><td>3ce majeure</td><td>3</td><td>2 tons</td></tr>
+              <tr><td>4te juste</td><td>4</td><td>2 tons et demi</td></tr>
+              <tr><td>5te juste</td><td>5</td><td>3 tons et demi</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/transpositions.ts"></script>
+  </body>
+</html>

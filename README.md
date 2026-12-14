@@ -1,6 +1,6 @@
 # Muzika
 
-Application web pour apprendre le solfège, en français. Elle propose pour l'instant dix exercices.
+Application web pour apprendre le solfège, en français. Elle propose pour l'instant onze exercices.
 
 ## Exercices
 
@@ -108,6 +108,17 @@ Les sept modes de la gamme majeure : ionien, dorien, phrygien, lydien, mixolydie
 - Indices : la tierce (le mode sonne majeur ou mineur), puis la note qui change par rapport à la gamme majeure ou mineure de même tonique ; pour la gamme mère, le degré de départ du mode et le chemin le plus court vers sa tonique.
 - L'explication montre les tons et demi-tons, la note caractéristique (en orange) et la gamme mère avec son armure. Séries de 10 questions.
 
+### Transpositions
+
+Une mélodie de 2 mesures est écrite dans une tonalité ; il faut la transposer d'un intervalle donné (« une quarte juste plus haut »).
+
+- **D'abord la nouvelle tonalité** : on transpose la tonique (nom, puis altération). La seconde portée apparaît alors avec la nouvelle armure.
+- **Puis chaque note** : la note de l'original est en bleu ; on donne le nom puis l'altération de la note transposée, qui s'écrit sur la seconde portée.
+- Options : clé de sol ou de fa ; tonalités de départ (Do majeur, majeures jusqu'à 2 ♯ ou ♭, majeures et mineures jusqu'à 2 ♯ ou ♭) ; intervalles (secondes et tierces, quartes et quintes justes, ou tous de la 2de mineure à la 5te juste) ; sens (plus haut, plus bas, les deux) ; armure d'arrivée jusqu'à 2, 4 ou 6 ♯ ou ♭.
+- Les mélodies transposées restent sur la portée (au plus une ligne supplémentaire) et sans double altération. En mineur, la sensible haussée se retrouve dans la transposition, avec le signe qu'il faut dans la nouvelle armure (un dièse peut devenir un bécarre).
+- Indices : compter les notes de l'intervalle, puis penser en degrés ; pour l'altération, l'armure d'arrivée ou le signe de l'original.
+- L'explication donne le chemin de la tonique, le changement d'armure, un tableau note par note avec les degrés et les signes transposés. Séries de 5 mélodies.
+
 ## Règles de solfège appliquées
 
 - L'armure altère toutes les notes de ce nom, à toutes les octaves.
@@ -124,7 +135,7 @@ npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`, les cadences sur `/cadences.html`, les modes sur `/modes.html`.
+L'application s'ouvre sur http://localhost:5173 : la lecture de notes sur `/`, les armures sur `/armures.html`, les intervalles sur `/intervalles.html`, les gammes sur `/gammes.html`, les accords sur `/accords.html`, les rythmes sur `/rythmes.html`, la dictée sur `/dictee.html`, les tonalités relatives sur `/relatives.html`, les cadences sur `/cadences.html`, les modes sur `/modes.html`, les transpositions sur `/transpositions.html`.
 
 Autres commandes :
 
@@ -150,6 +161,7 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `relatives.html`, `src/relatives.ts` | Page des tonalités relatives |
 | `cadences.html`, `src/cadences.ts` | Page des cadences |
 | `modes.html`, `src/modes.ts` | Page des modes |
+| `transpositions.html`, `src/transpositions.ts` | Page des transpositions |
 | `src/music.ts` | Logique musicale : armures, règle des altérations, génération des exercices |
 | `src/keyquiz.ts` | Vérification des réponses de l'exercice sur les armures |
 | `src/intervals.ts` | Intervalles : calcul, noms français, génération des exercices |
@@ -160,13 +172,14 @@ Le fichier `.npmrc` du projet force le registre public `registry.npmjs.org`, pou
 | `src/relativekeys.ts` | Tonalités relatives : noms, chemin entre les toniques, questions |
 | `src/progressions.ts` | Cadences : phrases de quatre accords, renversements, enchaînement |
 | `src/modal.ts` | Modes : construction, gamme mère, note caractéristique, questions |
+| `src/transpose.ts` | Transpositions : transposer une note ou une tonalité, réécrire dans la nouvelle armure, questions |
 | `src/staff.ts` | Dessin des portées avec VexFlow |
 | `src/keyboard.ts` | Clavier de piano d'une octave |
 | `src/audio.ts` | Son de piano synthétisé et clics de métronome (Web Audio API) |
 | `src/style.css` | Styles communs aux pages |
 | `src/*.test.ts` | Tests de la logique musicale |
 
-La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`, `progressions.ts`, `modal.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
+La logique musicale (`music.ts`, `keyquiz.ts`, `intervals.ts`, `scales.ts`, `chords.ts`, `rhythms.ts`, `melody.ts`, `relativekeys.ts`, `progressions.ts`, `modal.ts`, `transpose.ts`) ne dépend pas du navigateur : c'est elle que couvrent les tests.
 
 ## Technologies
 

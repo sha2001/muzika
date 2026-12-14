@@ -16,6 +16,7 @@ export default defineConfig({
         relatives: resolve(import.meta.dirname, 'relatives.html'),
         cadences: resolve(import.meta.dirname, 'cadences.html'),
         modes: resolve(import.meta.dirname, 'modes.html'),
+        transpositions: resolve(import.meta.dirname, 'transpositions.html'),
       },
     },
   },
