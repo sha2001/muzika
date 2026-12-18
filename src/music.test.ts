@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CLEF_RANGE, DEFAULT_OPTIONS, KEY_SIGNATURES, generateExercise, keyAlteration, keySignatureLabel, noteName,
+  CLEF_BOTTOM_LINE, CLEF_RANGE, DEFAULT_OPTIONS, KEY_SIGNATURES, generateExercise, keyAlteration, keySignatureLabel, noteName,
   resolveMeasure, staffIndex, type WrittenNote,
 } from './music';
 
@@ -174,6 +174,36 @@ describe('generateExercise', () => {
       const pos = staffIndex(note.letter, note.octave);
       expect(pos).toBeGreaterThanOrEqual(low);
       expect(pos).toBeLessThanOrEqual(high);
+    }
+  });
+});
+
+describe('clés d’ut', () => {
+  it('place le Do central sur la ligne de la clé', () => {
+    const c4 = staffIndex('C', 4);
+    expect(c4 - CLEF_BOTTOM_LINE.soprano).toBe(0); // 1re ligne
+    expect(c4 - CLEF_BOTTOM_LINE.alto).toBe(4); // 3e ligne
+    expect(c4 - CLEF_BOTTOM_LINE.tenor).toBe(6); // 4e ligne
+  });
+
+  it('garde les plages des clés de sol et de fa', () => {
+    expect(CLEF_RANGE.treble).toEqual({ low: staffIndex('A', 3), high: staffIndex('C', 6) });
+    expect(CLEF_RANGE.bass).toEqual({ low: staffIndex('C', 2), high: staffIndex('E', 4) });
+    expect(CLEF_RANGE.alto).toEqual({ low: staffIndex('B', 2), high: staffIndex('D', 5) });
+    expect(CLEF_RANGE.tenor).toEqual({ low: staffIndex('G', 2), high: staffIndex('B', 4) });
+    expect(CLEF_RANGE.soprano).toEqual({ low: staffIndex('F', 3), high: staffIndex('A', 5) });
+  });
+
+  it('génère des notes dans la plage de chaque clé d’ut', () => {
+    for (const clef of ['soprano', 'alto', 'tenor'] as const) {
+      const { low, high } = CLEF_RANGE[clef];
+      for (let i = 0; i < 50; i++) {
+        for (const note of generateExercise({ ...DEFAULT_OPTIONS, clef }).flat()) {
+          const pos = staffIndex(note.letter, note.octave);
+          expect(pos).toBeGreaterThanOrEqual(low);
+          expect(pos).toBeLessThanOrEqual(high);
+        }
+      }
     }
   });
 });

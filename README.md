@@ -8,7 +8,7 @@ Application web pour apprendre le solfège, en français. Elle propose pour l'in
 
 Une portée affiche une série de notes ; il faut identifier chacune en cliquant la bonne touche d'un clavier de piano d'une octave.
 
-- Clé de sol ou clé de fa, avec des notes sur deux lignes supplémentaires au-dessus et en dessous de la portée.
+- Clé de sol, clé de fa ou clé d'ut (1re, 3e ou 4e ligne), avec des notes sur deux lignes supplémentaires au-dessus et en dessous de la portée. La clé d'ut place le Do du milieu du piano sur la ligne qu'elle désigne ; l'indice rappelle la note repère de chaque clé.
 - Armure au choix (de 7 bémols à 7 dièses) ou aléatoire.
 - De 1 à 8 mesures en 4/4 ; la portée passe à la ligne toutes les 2 mesures.
 - Altérations accidentelles (dièse, bémol, bécarre), activables ou non. Leur fréquence baisse quand l'armure est chargée.

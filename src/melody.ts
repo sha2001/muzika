@@ -1,6 +1,6 @@
 // Dictée musicale : génération de courtes mélodies tonales (logique pure).
 import {
-  LETTERS, keyAlteration, resolveMeasure, staffIndex,
+  LETTERS, clefRange, keyAlteration, resolveMeasure,
   type AccidentalSign, type Clef, type KeySignature, type ResolvedNote, type WrittenNote,
 } from './music';
 import { tonicFor } from './scales';
@@ -34,10 +34,9 @@ const MOTION_STEPS: Record<Motion, [step: number, weight: number][]> = {
 };
 
 /** Plage de la mélodie : la portée et une ligne supplémentaire de chaque côté. */
-export const MELODY_RANGE: Record<Clef, { low: number; high: number }> = {
-  treble: { low: staffIndex('C', 4), high: staffIndex('A', 5) },
-  bass: { low: staffIndex('E', 2), high: staffIndex('C', 4) },
-};
+export const MELODY_RANGE = Object.fromEntries(
+  (['treble', 'bass', 'soprano', 'alto', 'tenor'] as Clef[]).map((clef) => [clef, clefRange(clef, 1)]),
+) as Record<Clef, { low: number; high: number }>;
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 

@@ -2,7 +2,8 @@
 
 export type Letter = 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B';
 export type AccidentalSign = 'sharp' | 'flat' | 'natural';
-export type Clef = 'treble' | 'bass';
+/** Clés de sol, de fa, et clés d'ut 1re, 3e et 4e ligne (noms VexFlow : soprano, alto, ténor). */
+export type Clef = 'treble' | 'bass' | 'soprano' | 'alto' | 'tenor';
 export type Alteration = -1 | 0 | 1;
 /** Armure : nombre de dièses (positif) ou de bémols (négatif), de -7 à 7. */
 export type KeySignature = number;
@@ -85,11 +86,28 @@ function fromStaffIndex(index: number): { letter: Letter; octave: number } {
   return { letter: LETTERS[index % 7], octave: Math.floor(index / 7) };
 }
 
-/** Plage de notes par clé : deux lignes supplémentaires au-dessus et en dessous. */
-export const CLEF_RANGE: Record<Clef, { low: number; high: number }> = {
-  treble: { low: staffIndex('A', 3), high: staffIndex('C', 6) },
-  bass: { low: staffIndex('C', 2), high: staffIndex('E', 4) },
+/**
+ * Note de la 1re ligne (en bas) de chaque clé. La clé d'ut place le Do central (Do4)
+ * sur la ligne qu'elle désigne : 1re ligne (ut 1), 3e (ut 3) ou 4e (ut 4).
+ */
+export const CLEF_BOTTOM_LINE: Record<Clef, number> = {
+  treble: staffIndex('E', 4),
+  bass: staffIndex('G', 2),
+  soprano: staffIndex('C', 4),
+  alto: staffIndex('F', 3),
+  tenor: staffIndex('D', 3),
 };
+
+/** Plage de notes autour de la portée, avec `ledger` lignes supplémentaires au-dessus et en dessous. */
+export function clefRange(clef: Clef, ledger: number): { low: number; high: number } {
+  const bottom = CLEF_BOTTOM_LINE[clef];
+  return { low: bottom - 2 * ledger, high: bottom + 8 + 2 * ledger };
+}
+
+/** Plage de notes par clé : deux lignes supplémentaires au-dessus et en dessous. */
+export const CLEF_RANGE = Object.fromEntries(
+  (Object.keys(CLEF_BOTTOM_LINE) as Clef[]).map((clef) => [clef, clefRange(clef, 2)]),
+) as Record<Clef, { low: number; high: number }>;
 
 export function alterationSymbol(alteration: Alteration): string {
   return alteration === 1 ? '♯' : alteration === -1 ? '♭' : '';

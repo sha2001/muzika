@@ -133,8 +133,17 @@ function hint(note: ResolvedNote, attempts: number): string {
   if (note.source === 'measure') {
     return 'Indice : regarde les altérations écrites plus tôt dans la mesure.';
   }
-  return 'Indice : compte les lignes et les interlignes depuis une note repère.';
+  return `Indice : compte les lignes et les interlignes depuis une note repère : ${CLEF_REFERENCE[clefEl.value as Clef]}.`;
 }
+
+/** La note que chaque clé fixe sur sa ligne : un repère pour lire les autres. */
+const CLEF_REFERENCE: Record<Clef, string> = {
+  treble: 'en clé de sol, la 2e ligne est Sol',
+  bass: 'en clé de fa, la 4e ligne est Fa',
+  soprano: 'en clé d’ut 1re ligne, la 1re ligne est Do (le Do du milieu du piano)',
+  alto: 'en clé d’ut 3e ligne, la 3e ligne est Do (le Do du milieu du piano)',
+  tenor: 'en clé d’ut 4e ligne, la 4e ligne est Do (le Do du milieu du piano)',
+};
 
 clefEl.addEventListener('change', newSeries);
 keySignatureEl.addEventListener('change', newSeries);
